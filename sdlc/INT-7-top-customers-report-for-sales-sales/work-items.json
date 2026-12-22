@@ -1,0 +1,30 @@
+{
+  "feature": {
+    "id": 3648,
+    "url": "https://dev.azure.com/IntegrisGroup/AgenticSDLC_Codex/_workitems/edit/3648"
+  },
+  "intent_id": "INT-7",
+  "organization": "https://dev.azure.com/IntegrisGroup",
+  "plan_sha256": "6f9658daacc8510ac1b96229b81530c1595cf427ea845944986c42b03a2ae643",
+  "project": "AgenticSDLC_Codex",
+  "stories": {
+    "US-1": {
+      "id": 3649,
+      "tests": {
+        "TC-1.1": 3653,
+        "TC-1.10": 3662,
+        "TC-1.11": 3663,
+        "TC-1.2": 3654,
+        "TC-1.3": 3655,
+        "TC-1.4": 3656,
+        "TC-1.5": 3657,
+        "TC-1.6": 3658,
+        "TC-1.7": 3659,
+        "TC-1.8": 3660,
+        "TC-1.9": 3661
+      },
+      "url": "https://dev.azure.com/IntegrisGroup/AgenticSDLC_Codex/_workitems/edit/3649"
+    }
+  },
+  "test_plan": 3650
+}
