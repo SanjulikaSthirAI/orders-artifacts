@@ -1,0 +1,18 @@
+{
+  "intent_id": "INT-7",
+  "repos": {
+    "SanjulikaSthirAI/orders-api": {
+      "contract": "openapi.yaml",
+      "endpoints": [
+        "GET /orders",
+        "GET /orders/summary",
+        "GET /orders/{order_id}",
+        "POST /orders",
+        "POST /orders/{order_id}/cancel"
+      ],
+      "files": [
+        "openapi.yaml"
+      ]
+    }
+  }
+}

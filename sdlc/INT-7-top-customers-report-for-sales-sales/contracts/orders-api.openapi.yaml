@@ -1,0 +1,71 @@
+openapi: 3.1.0
+info:
+  title: Orders API — Top customers report
+  version: '1.1.0'
+  description: Additive operation proposed against the 1.1.0 compatibility baseline.
+paths:
+  /orders/top-customers:
+    get:
+      summary: Get the top customers report
+      operationId: top_customers_orders_top_customers_get
+      description: >-
+        Sandbox report over non-cancelled orders. Names are grouped by Unicode
+        case-insensitive matching and canonical equivalence, without ignoring
+        accents. The newest qualifying order supplies the original display
+        spelling; timestamp ties use the first original spelling in Unicode
+        code-point order. Rows are ordered by descending total value, then by
+        the grouping key in ascending Unicode code-point order.
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: >-
+            Maximum number of customers to return. Omit for five. Supply at most
+            once, using ASCII digits for an integer from 1 through 50 inclusive.
+            Leading zeros are accepted; empty values, signs, and whitespace are not.
+          schema:
+            type: string
+            default: '5'
+            pattern: '^0*(?:[1-9]|[1-4][0-9]|50)(?![\s\S])'
+      responses:
+        '200':
+          description: Ranked customers, or an empty array if no orders qualify.
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 50
+                items:
+                  $ref: '#/components/schemas/TopCustomer'
+        '422':
+          description: The limit is invalid or was supplied more than once.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: 'limit must be an integer from 1 through 50 inclusive.'
+components:
+  schemas:
+    TopCustomer:
+      type: object
+      required: [customer_name, order_count, total_value_cents]
+      properties:
+        customer_name:
+          type: string
+          description: Original customer name selected from the newest qualifying order.
+        order_count:
+          type: integer
+          minimum: 1
+          description: Number of non-cancelled orders in the group.
+        total_value_cents:
+          type: integer
+          description: Sum in cents of the stored totals for non-cancelled orders in the group.
+    Error:
+      type: object
+      title: Error
+      required: [detail]
+      properties:
+        detail:
+          type: string
+          title: Detail
